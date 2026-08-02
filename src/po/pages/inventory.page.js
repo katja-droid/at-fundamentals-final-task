@@ -2,17 +2,20 @@ const BasePage = require('./base.page');
 const HeaderComponent = require('../components/header.component');
 
 class InventoryPage extends BasePage {
+    ITEM_PRICES_LOCATOR = '//*[@class="inventory_item_price"]';
+    SORT_DROPDOWN_LOCATOR = '//*[@data-test="product-sort-container"]';
+
     constructor() {
         super('/inventory.html');
         this.header = new HeaderComponent();
     }
 
     get itemPrices() {
-        return $$('//*[@class="inventory_item_price"]');
+        return $$(this.ITEM_PRICES_LOCATOR);
     }
 
     get sortDropdown() {
-        return $('//*[@class="product_sort_container"]');
+        return $(this.SORT_DROPDOWN_LOCATOR);
     }
 
     async selectSort(text) {

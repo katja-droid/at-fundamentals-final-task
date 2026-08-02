@@ -1,20 +1,24 @@
 const BasePage = require('./base.page');
 
 class LoginPage extends BasePage {
+    USER_NAME_INPUT_LOCATOR = '//input[@id="user-name"]';
+    PASSWORD_INPUT_LOCATOR = '//input[@id="password"]';
+    LOGIN_BTN_LOCATOR = '//input[@id="login-button"]';
+
     constructor() {
         super('/');
     }
 
     get usernameInput() {
-        return $('//input[@placeholder="Username"]');
+        return $(this.USER_NAME_INPUT_LOCATOR);
     }
 
     get passwordInput() {
-        return $('//input[@placeholder="Password"]');
+        return $(this.PASSWORD_INPUT_LOCATOR);
     }
 
     get loginBtn() {
-        return $('//input[@value="Login"]');
+        return $(this.LOGIN_BTN_LOCATOR);
     }
 
     async login(username, password) {
